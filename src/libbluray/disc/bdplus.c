@@ -111,7 +111,7 @@ static void *_libbdplus_open(int *impl_id)
                 /* One more libmmbd check. This is needed if libbdplus is just a link to libmmbd ... */
                 fptr_int32 fp;
                 *(void **)(&fp) = dl_dlsym(handle, "bdplus_get_code_date");
-                if (fp && fp(NULL) == 0) {
+                if (fp && ((int32_t (*)(void *))fp)(NULL) == 0) {
                     ii = IMPL_LIBMMBD;
                 }
 
@@ -218,17 +218,17 @@ int bdpriv_bdplus_init(BD_BDPLUS *p, const char *root, const char *device,
 
     if (set_fopen) {
         /* New libbdplus. Use libbluray for file I/O */
-        p->bdplus = bdplus_init(NULL, NULL, vid);
-        set_fopen(p->bdplus, file_open_handle, file_open_fp);
+        p->bdplus = ((void *(*)(const char *, void *, const uint8_t *))bdplus_init)(NULL, NULL, vid);
+        ((void (*)(void *, void *, BDPLUS_FILE_OPEN))set_fopen)(p->bdplus, file_open_handle, file_open_fp);
     } else if (root) {
         /* Old libbdplus or libmmbd. Disc is mounted. */
-        p->bdplus = bdplus_init(root, NULL, vid);
+        p->bdplus = ((void *(*)(const char *, void *, const uint8_t *))bdplus_init)(root, NULL, vid);
     } else if (device) {
         /* Unmounted device */
         if (p->impl_id == IMPL_LIBMMBD && !strncmp(device, "/dev/", 5)) {
             char *tmp = str_printf("dev:%s", device);
             if (tmp) {
-                p->bdplus = bdplus_init(tmp, NULL, vid);
+                p->bdplus = ((void *(*)(const char *, void *, const uint8_t *))bdplus_init)(tmp, NULL, vid);
                 X_FREE(tmp);
             }
         } else {
@@ -252,7 +252,7 @@ static uint32_t _bdplus_get(BD_BDPLUS *p, const char *func)
         fptr_int32 fp;
         *(void **)(&fp) = dl_dlsym(p->h_libbdplus, func);
         if (fp) {
-            return fp(p->bdplus);
+            return ((int32_t (*)(void *))fp)(p->bdplus);
         }
     }
     return 0;
@@ -287,7 +287,7 @@ const uint8_t *bdpriv_bdplus_get_data(BD_BDPLUS *p, int type)
 void bdpriv_bdplus_event(BD_BDPLUS *p, uint32_t event, uint32_t param1, uint32_t param2)
 {
     if (p && p->bdplus && p->event) {
-        p->event(p->bdplus, event, param1, param2);
+        ((int32_t (*)(void *, uint32_t, uint32_t, uint32_t))p->event)(p->bdplus, event, param1, param2);
     }
 }
 
@@ -331,20 +331,20 @@ BD_BDPLUS_ST *bdpriv_bdplus_m2ts(BD_BDPLUS *p, uint32_t clip_id, uint64_t pos)
             if (ret) {
                 ret->lib = p;
                 ret->st  = NULL;
-                p->title(p->bdplus, clip_id);
-                p->seek(p->bdplus, pos);
+                ((void *(*)(void *, uint32_t))p->title)(p->bdplus, clip_id);
+                ((int32_t (*)(void *, uint64_t))p->seek)(p->bdplus, pos);
             }
             return ret;
         }
 
-        void *st = p->m2ts(p->bdplus, clip_id);
+        void *st = ((void *(*)(void *, uint32_t))p->m2ts)(p->bdplus, clip_id);
 
         if (!st) {
             BD_DEBUG(DBG_BLURAY | DBG_CRIT, "BD+ failed for clip %05d.m2ts\n", clip_id);
 
-        } else if (p->seek(st, pos) < 0) {
+        } else if (((int32_t (*)(void *, uint64_t))p->seek)(st, pos) < 0) {
             BD_DEBUG(DBG_BLURAY | DBG_CRIT, "BD+ seek failed for clip %05d.m2ts\n", clip_id);
-            p->m2ts_close(st);
+            ((int32_t (*)(void *))p->m2ts_close)(st);
         } else {
             BD_BDPLUS_ST *ret = calloc(1, sizeof(BD_BDPLUS_ST));
             if (ret) {
@@ -364,7 +364,7 @@ int bdpriv_bdplus_m2ts_close(BD_BDPLUS_ST **p)
     int result = -1;
     if (p && *p) {
         if ((*p)->lib && (*p)->st) {
-            result = (*p)->lib->m2ts_close((*p)->st);
+            result = ((int32_t (*)(void *))(*p)->lib->m2ts_close)((*p)->st);
         }
         X_FREE(*p);
     }
@@ -376,10 +376,10 @@ int bdpriv_bdplus_seek(BD_BDPLUS_ST *p, uint64_t pos)
 {
     if (p) {
         if (p->st) {
-            return p->lib->seek(p->st, pos);
+            return ((int32_t (*)(void *, uint64_t))p->lib->seek)(p->st, pos);
         } else {
             /* use old API */
-            return p->lib->seek(p->lib->bdplus, pos);
+            return ((int32_t (*)(void *, uint64_t))p->lib->seek)(p->lib->bdplus, pos);
         }
     }
 
@@ -390,12 +390,12 @@ int bdpriv_bdplus_fixup(BD_BDPLUS_ST *p, uint8_t *buf, int len)
 {
     if (p && !p->lib->m2ts) {
         /* use old API */
-        return p->lib->fixup(p->lib->bdplus, len, buf);
+        return ((int32_t (*)(void *, int, uint8_t *))p->lib->fixup)(p->lib->bdplus, len, buf);
     }
 
     if (p && p->st) {
         int32_t numFixes;
-        numFixes = p->lib->fixup(p->st, len, buf);
+        numFixes = ((int32_t (*)(void *, int, uint8_t *))p->lib->fixup)(p->st, len, buf);
 #if 1
         if (numFixes) {
             BD_DEBUG(DBG_BDPLUS, "BD+ did %d fixups\n", numFixes);

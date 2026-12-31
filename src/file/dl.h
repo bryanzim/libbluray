@@ -45,6 +45,28 @@ typedef void*   (*fptr_p_void)();
  * Macro to call function without return value
  */
 
+#if !defined(__cplusplus) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+#define DL_CALL_1(fp, a) \
+    ((void (*)(uintptr_t))(fp))((uintptr_t)(a))
+#define DL_CALL_2(fp, a, b) \
+    ((void (*)(uintptr_t, uintptr_t))(fp))((uintptr_t)(a), (uintptr_t)(b))
+#define DL_CALL_3(fp, a, b, c) \
+    ((void (*)(uintptr_t, uintptr_t, uintptr_t))(fp))((uintptr_t)(a), (uintptr_t)(b), (uintptr_t)(c))
+#define DL_CALL_4(fp, a, b, c, d) \
+    ((void (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(fp))((uintptr_t)(a), (uintptr_t)(b), (uintptr_t)(c), (uintptr_t)(d))
+#define DL_CALL_NARG_I(_1, _2, _3, _4, N, ...) N
+#define DL_CALL_NARG(...) DL_CALL_NARG_I(__VA_ARGS__, 4, 3, 2, 1)
+#define DL_CALL_CONCAT_I(a, b) a##b
+#define DL_CALL_CONCAT(a, b) DL_CALL_CONCAT_I(a, b)
+#define DL_CALL_DISPATCH(n, fp, ...) DL_CALL_CONCAT(DL_CALL_, n)(fp, __VA_ARGS__)
+#define DL_CALL(lib,func,...)                       \
+     do {                                           \
+          void *fptr = dl_dlsym(lib, #func);        \
+          if (fptr) {                               \
+              DL_CALL_DISPATCH(DL_CALL_NARG(__VA_ARGS__), fptr, __VA_ARGS__); \
+          }                                         \
+      } while (0)
+#else
 #define DL_CALL(lib,func,...)                       \
      do {                                           \
           fptr_p_void fptr;                         \
@@ -53,6 +75,7 @@ typedef void*   (*fptr_p_void)();
               fptr(__VA_ARGS__);                    \
           }                                         \
       } while (0)
+#endif
 
 
 // We don't bother aliasing dlopen to dlopen_posix, since only one
