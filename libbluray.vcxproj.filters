@@ -267,6 +267,18 @@
     <ClInclude Include="contrib\libudfread\src\default_blockinput.h">
       <Filter>Header Files\udfread</Filter>
     </ClInclude>
+    <ClInclude Include="contrib\libudfread\src\logger.h">
+      <Filter>Header Files\udfread</Filter>
+    </ClInclude>
+    <ClInclude Include="contrib\libudfread\src\udf_atomic.h">
+      <Filter>Header Files\udfread</Filter>
+    </ClInclude>
+    <ClInclude Include="contrib\libudfread\src\udf_fs.h">
+      <Filter>Header Files\udfread</Filter>
+    </ClInclude>
+    <ClInclude Include="contrib\libudfread\src\udf_volume.h">
+      <Filter>Header Files\udfread</Filter>
+    </ClInclude>
     <ClInclude Include="src\libbluray\bdnav\mpls_data.h">
       <Filter>Header Files\libbluray\bdnav</Filter>
     </ClInclude>
@@ -420,6 +432,12 @@
       <Filter>Source Files\udfread</Filter>
     </ClCompile>
     <ClCompile Include="contrib\libudfread\src\ecma167.c">
+      <Filter>Source Files\udfread</Filter>
+    </ClCompile>
+    <ClCompile Include="contrib\libudfread\src\udf_fs.c">
+      <Filter>Source Files\udfread</Filter>
+    </ClCompile>
+    <ClCompile Include="contrib\libudfread\src\udf_volume.c">
       <Filter>Source Files\udfread</Filter>
     </ClCompile>
     <ClCompile Include="contrib\libudfread\src\udfread.c">

@@ -22,6 +22,10 @@
     <ClInclude Include="contrib\libudfread\src\blockinput.h" />
     <ClInclude Include="contrib\libudfread\src\default_blockinput.h" />
     <ClInclude Include="contrib\libudfread\src\ecma167.h" />
+    <ClInclude Include="contrib\libudfread\src\logger.h" />
+    <ClInclude Include="contrib\libudfread\src\udf_atomic.h" />
+    <ClInclude Include="contrib\libudfread\src\udf_fs.h" />
+    <ClInclude Include="contrib\libudfread\src\udf_volume.h" />
     <ClInclude Include="contrib\libudfread\src\udfread.h" />
     <ClInclude Include="src\file\dirs.h" />
     <ClInclude Include="src\file\dl.h" />
@@ -90,6 +94,10 @@
   <ItemGroup>
     <ClCompile Include="contrib\libudfread\src\default_blockinput.c" />
     <ClCompile Include="contrib\libudfread\src\ecma167.c" />
+    <ClCompile Include="contrib\libudfread\src\udf_fs.c">
+      <ObjectFileName>$(IntDir)udfread_udf_fs.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="contrib\libudfread\src\udf_volume.c" />
     <ClCompile Include="contrib\libudfread\src\udfread.c" />
     <ClCompile Include="src\file\dirs_win32.c" />
     <ClCompile Include="src\file\dir_win32.c" />
