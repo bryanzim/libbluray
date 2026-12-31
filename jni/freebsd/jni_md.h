@@ -41,6 +41,7 @@
 #define JNIEXPORT
 #define JNIIMPORT
 #define JNICALL
+#define JNICALL_VARARGS JNICALL
 
 typedef int jint;
 #ifdef __LP64__

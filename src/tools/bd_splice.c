@@ -204,7 +204,7 @@ main(int argc, char *argv[])
     while (end_pos < 0 || pos < end_pos) {
         size = BUF_SIZE;
         if (size > (size_t)(end_pos - pos)) {
-            size = end_pos - pos;
+            size = (size_t)(end_pos - pos);
         }
         bytes = bd_read(bd, buf, size);
         if (bytes <= 0) {

@@ -1,0 +1,10 @@
+/* Compile the public C headers as C++ to verify C++ compatibility. */
+#include "bluray-version.h"
+#include "bluray.h"
+#include "keys.h"
+#include "player_settings.h"
+#include "bdnav/clpi_data.h"
+#include "bdnav/meta_data.h"
+#include "decoders/overlay.h"
+#include "file/filesystem.h"
+#include "util/log_control.h"

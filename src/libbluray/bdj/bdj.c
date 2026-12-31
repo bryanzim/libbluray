@@ -69,6 +69,8 @@ typedef jint (JNICALL * fptr_JNI_CreateJavaVM) (JavaVM **pvm, void **penv,void *
 typedef jint (JNICALL * fptr_JNI_GetCreatedJavaVMs) (JavaVM **vmBuf, jsize bufLen, jsize *nVMs);
 
 
+/* JVM loading stays compiled out while bdj_open() is stubbed. */
+#if 0
 #if defined(_WIN32) && !defined(HAVE_BDJ_J2ME)
 static void *_load_dll(const wchar_t *lib_path, const wchar_t *dll_search_path)
 {
@@ -525,6 +527,7 @@ static int _can_read_file(const char *fn)
     }
     return 0;
 }
+#endif
 
 void bdj_config_cleanup(BDJ_CONFIG *p)
 {
@@ -535,6 +538,7 @@ void bdj_config_cleanup(BDJ_CONFIG *p)
     X_FREE(p->classpath[1]);
 }
 
+#if 0
 static char *_find_libbluray_jar0()
 {
     // pre-defined search paths for libbluray.jar
@@ -717,6 +721,7 @@ static const char *_bdj_buda_root(BDJ_CONFIG *storage)
 
     return storage->cache_root;
 }
+#endif
 
 static int _get_method(JNIEnv *env, jclass *cls, jmethodID *method_id,
                        const char *class_name, const char *method_name, const char *method_sig)
@@ -744,6 +749,7 @@ static int _get_method(JNIEnv *env, jclass *cls, jmethodID *method_id,
     return 1;
 }
 
+#if 0
 static int _bdj_init(JNIEnv *env, struct bluray *bd, const char *disc_root, const char *bdj_disc_id,
                      BDJ_CONFIG *storage)
 {
@@ -786,6 +792,7 @@ static int _bdj_init(JNIEnv *env, struct bluray *bd, const char *disc_root, cons
 
     return 1;
 }
+#endif
 
 int bdj_jvm_available(BDJ_CONFIG *storage)
 {
@@ -810,6 +817,7 @@ int bdj_jvm_available(BDJ_CONFIG *storage)
 #endif
 }
 
+#if 0
 static int _find_jvm(void *jvm_lib, JNIEnv **env, JavaVM **jvm)
 {
     fptr_JNI_GetCreatedJavaVMs JNI_GetCreatedJavaVMs_fp;
@@ -1083,6 +1091,7 @@ static int _create_jvm(void *jvm_lib, const char *java_home, BDJ_CONFIG *cfg,
 
     return 1;
 }
+#endif
 
 BDJAVA* bdj_open(const char *path, struct bluray *bd,
                  const char *bdj_disc_id, BDJ_CONFIG *cfg)
