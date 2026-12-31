@@ -107,7 +107,7 @@ static void *_open_libaacs(int *impl_id)
                 /* One more libmmbd check. This is needed if libaacs is just a link to libmmbd ... */
                 fptr_int32 fp;
                 *(void **)(&fp) = dl_dlsym(handle, "bdplus_get_code_date");
-                if (fp && fp(NULL) == 0) {
+                if (fp && ((int32_t (*)(void *))fp)(NULL) == 0) {
                     ii = IMPL_LIBMMBD;
                 }
 
@@ -186,24 +186,24 @@ int bdpriv_aacs_open(BD_AACS *p, const char *device,
     *(void **)(&open_device)          = dl_dlsym(p->h_libaacs, "aacs_open_device");
 
     if (init && open_device) {
-        p->aacs = init();
+        p->aacs = ((void *(*)(void))init)();
         DL_CALL(p->h_libaacs, aacs_set_fopen, p->aacs, file_open_handle, file_open_fp);
-        error_code = open_device(p->aacs, device, keyfile_path);
+        error_code = ((int (*)(void *, const char *, const char *))open_device)(p->aacs, device, keyfile_path);
     } else if (open2) {
         BD_DEBUG(DBG_BLURAY, "Using old aacs_open2(), no UDF support available\n");
-        p->aacs = open2(device, keyfile_path, &error_code);
+        p->aacs = ((void *(*)(const char *, const char *, int *))open2)(device, keyfile_path, &error_code);
 
         /* libmmbd needs dev: for devices */
         if (!p->aacs && p->impl_id == IMPL_LIBMMBD && !strncmp(device, "/dev/", 5)) {
             char *tmp_device = str_printf("dev:%s", device);
             if (tmp_device) {
-                p->aacs = open2(tmp_device, keyfile_path, &error_code);
+                p->aacs = ((void *(*)(const char *, const char *, int *))open2)(tmp_device, keyfile_path, &error_code);
                 X_FREE(tmp_device);
             }
         }
     } else if (open) {
         BD_DEBUG(DBG_BLURAY, "Using old aacs_open(), no verbose error reporting available\n");
-        p->aacs = open(device, keyfile_path);
+        p->aacs = ((void *(*)(const char *, const char *))open)(device, keyfile_path);
     } else {
         BD_DEBUG(DBG_BLURAY, "aacs_open() not found\n");
     }
@@ -226,10 +226,10 @@ int bdpriv_aacs_open(BD_AACS *p, const char *device,
 
     if (p->aacs) {
         if (aacs_get_mkb_version) {
-            p->mkbv = aacs_get_mkb_version(p->aacs);
+            p->mkbv = ((int (*)(void *))aacs_get_mkb_version)(p->aacs);
         }
         if (aacs_get_disc_id) {
-            p->disc_id = (const uint8_t *)aacs_get_disc_id(p->aacs);
+            p->disc_id = (const uint8_t *)((void *(*)(void *))aacs_get_disc_id)(p->aacs);
         }
         return error_code;
     }
@@ -251,7 +251,7 @@ void bdpriv_aacs_select_title(BD_AACS *p, uint32_t title)
 int bdpriv_aacs_decrypt_unit(BD_AACS *p, uint8_t *buf)
 {
     if (p && p->aacs) {
-        if (!p->decrypt_unit(p->aacs, buf)) {
+        if (!((int (*)(void *, uint8_t *))p->decrypt_unit)(p->aacs, buf)) {
             BD_DEBUG(DBG_AACS | DBG_CRIT, "Unable decrypt unit (AACS)!\n");
 
             return -1;
@@ -264,7 +264,7 @@ int bdpriv_aacs_decrypt_unit(BD_AACS *p, uint8_t *buf)
 int bdpriv_aacs_decrypt_bus(BD_AACS *p, uint8_t *buf)
 {
     if (p && p->aacs && p->decrypt_bus) {
-        if (p->decrypt_bus(p->aacs, buf) > 0) {
+        if (((int (*)(void *, uint8_t *))p->decrypt_bus)(p->aacs, buf) > 0) {
             return 0;
         }
     }
@@ -296,7 +296,7 @@ int bdpriv_aacs_get_bec_enabled(BD_AACS *p)
         return 0;
     }
 
-    return get_bec(p->aacs) == 3;
+    return ((int (*)(void *))get_bec)(p->aacs) == 3;
 }
 
 static const uint8_t *_get_data(BD_AACS *p, const char *func)
@@ -309,7 +309,7 @@ static const uint8_t *_get_data(BD_AACS *p, const char *func)
         return NULL;
     }
 
-    return (const uint8_t*)fp(p->aacs);
+    return (const uint8_t*)((void *(*)(void *))fp)(p->aacs);
 }
 
 static const char *_type2str(int type)
