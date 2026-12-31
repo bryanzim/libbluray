@@ -147,7 +147,7 @@ static int _decode_dialog_region(BITBUFFER *bb, BD_TEXTST_DIALOG_REGION *p)
 
         /* realloc */
 
-        int bytes_used = ((intptr_t)ptr - (intptr_t)p->elem);
+        int bytes_used = (int)((intptr_t)ptr - (intptr_t)p->elem);
         int need = bytes_used + length + sizeof(BD_TEXTST_DATA);
         if (bytes_allocated < need) {
             bytes_allocated = need * 2;

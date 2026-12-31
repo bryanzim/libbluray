@@ -102,7 +102,7 @@ static int _realloc(PES_BUFFER *p, size_t size)
         return -1;
     }
 
-    p->size = size;
+    p->size = (unsigned int)size;
     p->buf = tmp;
 
     return 0;

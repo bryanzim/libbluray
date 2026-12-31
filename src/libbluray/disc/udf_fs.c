@@ -66,7 +66,7 @@ static int64_t _file_tell(BD_FILE_H *file)
 
 static int64_t _file_read(BD_FILE_H *file, uint8_t *buf, int64_t size)
 {
-    return udfread_file_read((UDFFILE*)file->internal, buf, size);
+    return udfread_file_read((UDFFILE*)file->internal, buf, (size_t)size);
 }
 
 BD_FILE_H *bdpriv_udf_file_open(void *udf, const char *filename)
@@ -166,7 +166,7 @@ static uint32_t _bi_size(struct udfread_block_input *bi_gen)
     UDF_BI *bi = (UDF_BI *)bi_gen;
     int64_t size = file_size(bi->fp);
     if (size >= 0) {
-        return size / UDF_BLOCK_SIZE;
+        return (uint32_t)(size / UDF_BLOCK_SIZE);
     }
     return 0;
 }
@@ -181,10 +181,10 @@ static int _bi_read(struct udfread_block_input *bi_gen, uint32_t lba, void *buf,
     /* seek + read must be atomic */
     bd_mutex_lock(&bi->mutex);
 
-    if (file_seek(bi->fp, SEEK_SET, pos) == pos) {
+    if (file_seek(bi->fp, SEEK_SET, (int32_t)pos) == pos) {
         int64_t bytes = file_read(bi->fp, (uint8_t*)buf, (int64_t)nblocks * UDF_BLOCK_SIZE);
         if (bytes > 0) {
-            got = bytes / UDF_BLOCK_SIZE;
+            got = (int)(bytes / UDF_BLOCK_SIZE);
         }
     }
 

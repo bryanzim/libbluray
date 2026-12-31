@@ -269,7 +269,7 @@ static int _sprint_operand(char *buf, int imm, uint32_t op, int *psr)
             buf += sprintf(buf, "0x%-4x", op);
     }
 
-    return buf - start;
+    return (int)(buf - start);
 }
 
 static int _sprint_operands(char *buf, MOBJ_CMD *cmd)
@@ -296,7 +296,7 @@ static int _sprint_operands(char *buf, MOBJ_CMD *cmd)
     if (psr2 >= 0 && psr2 < 128 && psr2 != psr1 && psr_info[psr2])
         buf += sprintf(buf, " %s", psr_info[psr2]);
 
-    return buf - start;
+    return (int)(buf - start);
 }
 
 static int _sprint_operands_hex(char *buf, MOBJ_CMD *cmd)
@@ -311,7 +311,7 @@ static int _sprint_operands_hex(char *buf, MOBJ_CMD *cmd)
         buf += sprintf(buf,  ",\t0x%-4x", cmd->src);
     }
 
-    return buf - start;
+    return (int)(buf - start);
 }
 
 static uint32_t _cmd_to_u32(HDMV_INSN *insn)
@@ -409,6 +409,6 @@ int mobj_sprint_cmd(char *buf, MOBJ_CMD *cmd)
             break;
     }
 
-    return buf - start;
+    return (int)(buf - start);
 }
 
