@@ -1798,7 +1798,7 @@ int64_t bd_seek_time(BLURAY *bd, uint64_t tick)
 int64_t bd_find_seek_point(BLURAY *bd, uint64_t tick)
 {
   uint32_t clip_pkt, out_pkt;
-  NAV_CLIP *clip;
+  const NAV_CLIP *clip;
 
   tick /= 2;
 

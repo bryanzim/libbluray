@@ -500,7 +500,7 @@ size_t disc_read_file(BD_DISC *disc, const char *dir, const char *file,
     if (size > 0 && size < BD_MAX_SSIZE) {
         *data = malloc((size_t)size);
         if (*data) {
-            int64_t got = file_read(fp, *data, size);
+            int64_t got = file_read(fp, *data, (size_t)size);
             if (got != size) {
                 BD_DEBUG(DBG_FILE | DBG_CRIT, "Error reading file %s from %s\n", file, dir);
                 X_FREE(*data);

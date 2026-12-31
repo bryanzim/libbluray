@@ -276,7 +276,7 @@ static int _decode_interactive_composition(BITBUFFER *bb, BD_IG_INTERACTIVE_COMP
     unsigned ii;
 
     uint32_t data_len = bb_read(bb, 24);
-    uint32_t buf_len  = bb->p_end - bb->p;
+    uint32_t buf_len  = (uint32_t)(bb->p_end - bb->p);
     if (data_len != buf_len) {
         BD_DEBUG(DBG_DECODE, "ig_decode_interactive(): buffer size mismatch (expected %d, have %d)\n", data_len, buf_len);
         return 0;

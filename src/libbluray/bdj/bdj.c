@@ -223,7 +223,7 @@ static inline char *_utf8_to_cp(const char *utf8)
 
     char *out = (char *)malloc(len);
     if (out != NULL) {
-        if (!WideCharToMultiByte(CP_ACP, 0, wide, -1, out, len, NULL, NULL)) {
+        if (!WideCharToMultiByte(CP_ACP, 0, wide, -1, out, (int)len, NULL, NULL)) {
             X_FREE(out);
         }
     }
