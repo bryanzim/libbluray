@@ -41,6 +41,7 @@
 #define JNIEXPORT __attribute__((visibility("default")))
 #define JNIIMPORT
 #define JNICALL
+#define JNICALL_VARARGS JNICALL
 
 typedef int jint;
 typedef long long jlong;

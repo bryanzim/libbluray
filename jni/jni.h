@@ -267,7 +267,7 @@ struct JNINativeInterface_ {
 
     jobject (JNICALL *AllocObject)
       (JNIEnv *env, jclass clazz);
-    jobject (JNICALL *NewObject)
+    jobject (JNICALL_VARARGS *NewObject)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jobject (JNICALL *NewObjectV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
@@ -282,77 +282,77 @@ struct JNINativeInterface_ {
     jmethodID (JNICALL *GetMethodID)
       (JNIEnv *env, jclass clazz, const char *name, const char *sig);
 
-    jobject (JNICALL *CallObjectMethod)
+    jobject (JNICALL_VARARGS *CallObjectMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jobject (JNICALL *CallObjectMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jobject (JNICALL *CallObjectMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue * args);
 
-    jboolean (JNICALL *CallBooleanMethod)
+    jboolean (JNICALL_VARARGS *CallBooleanMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jboolean (JNICALL *CallBooleanMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jboolean (JNICALL *CallBooleanMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue * args);
 
-    jbyte (JNICALL *CallByteMethod)
+    jbyte (JNICALL_VARARGS *CallByteMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jbyte (JNICALL *CallByteMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jbyte (JNICALL *CallByteMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    jchar (JNICALL *CallCharMethod)
+    jchar (JNICALL_VARARGS *CallCharMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jchar (JNICALL *CallCharMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jchar (JNICALL *CallCharMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    jshort (JNICALL *CallShortMethod)
+    jshort (JNICALL_VARARGS *CallShortMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jshort (JNICALL *CallShortMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jshort (JNICALL *CallShortMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    jint (JNICALL *CallIntMethod)
+    jint (JNICALL_VARARGS *CallIntMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jint (JNICALL *CallIntMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jint (JNICALL *CallIntMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    jlong (JNICALL *CallLongMethod)
+    jlong (JNICALL_VARARGS *CallLongMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jlong (JNICALL *CallLongMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jlong (JNICALL *CallLongMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    jfloat (JNICALL *CallFloatMethod)
+    jfloat (JNICALL_VARARGS *CallFloatMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jfloat (JNICALL *CallFloatMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jfloat (JNICALL *CallFloatMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    jdouble (JNICALL *CallDoubleMethod)
+    jdouble (JNICALL_VARARGS *CallDoubleMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     jdouble (JNICALL *CallDoubleMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     jdouble (JNICALL *CallDoubleMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue *args);
 
-    void (JNICALL *CallVoidMethod)
+    void (JNICALL_VARARGS *CallVoidMethod)
       (JNIEnv *env, jobject obj, jmethodID methodID, ...);
     void (JNICALL *CallVoidMethodV)
       (JNIEnv *env, jobject obj, jmethodID methodID, va_list args);
     void (JNICALL *CallVoidMethodA)
       (JNIEnv *env, jobject obj, jmethodID methodID, jvalue * args);
 
-    jobject (JNICALL *CallNonvirtualObjectMethod)
+    jobject (JNICALL_VARARGS *CallNonvirtualObjectMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jobject (JNICALL *CallNonvirtualObjectMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, 
@@ -361,7 +361,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, 
        jvalue * args);
 
-    jboolean (JNICALL *CallNonvirtualBooleanMethod)
+    jboolean (JNICALL_VARARGS *CallNonvirtualBooleanMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jboolean (JNICALL *CallNonvirtualBooleanMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -370,7 +370,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
        jvalue * args);
 
-    jbyte (JNICALL *CallNonvirtualByteMethod)
+    jbyte (JNICALL_VARARGS *CallNonvirtualByteMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jbyte (JNICALL *CallNonvirtualByteMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -379,7 +379,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, 
        jvalue *args);
 
-    jchar (JNICALL *CallNonvirtualCharMethod)
+    jchar (JNICALL_VARARGS *CallNonvirtualCharMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jchar (JNICALL *CallNonvirtualCharMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -388,7 +388,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
        jvalue *args);
 
-    jshort (JNICALL *CallNonvirtualShortMethod)
+    jshort (JNICALL_VARARGS *CallNonvirtualShortMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jshort (JNICALL *CallNonvirtualShortMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -397,7 +397,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
        jvalue *args);
 
-    jint (JNICALL *CallNonvirtualIntMethod)
+    jint (JNICALL_VARARGS *CallNonvirtualIntMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jint (JNICALL *CallNonvirtualIntMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -406,7 +406,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
        jvalue *args);
 
-    jlong (JNICALL *CallNonvirtualLongMethod)
+    jlong (JNICALL_VARARGS *CallNonvirtualLongMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jlong (JNICALL *CallNonvirtualLongMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -415,7 +415,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, 
        jvalue *args);
 
-    jfloat (JNICALL *CallNonvirtualFloatMethod)
+    jfloat (JNICALL_VARARGS *CallNonvirtualFloatMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jfloat (JNICALL *CallNonvirtualFloatMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -424,7 +424,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
        jvalue *args);
 
-    jdouble (JNICALL *CallNonvirtualDoubleMethod)
+    jdouble (JNICALL_VARARGS *CallNonvirtualDoubleMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     jdouble (JNICALL *CallNonvirtualDoubleMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -433,7 +433,7 @@ struct JNINativeInterface_ {
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
        jvalue *args);
 
-    void (JNICALL *CallNonvirtualVoidMethod)
+    void (JNICALL_VARARGS *CallNonvirtualVoidMethod)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID, ...);
     void (JNICALL *CallNonvirtualVoidMethodV)
       (JNIEnv *env, jobject obj, jclass clazz, jmethodID methodID,
@@ -486,70 +486,70 @@ struct JNINativeInterface_ {
     jmethodID (JNICALL *GetStaticMethodID)
       (JNIEnv *env, jclass clazz, const char *name, const char *sig);
 
-    jobject (JNICALL *CallStaticObjectMethod)
+    jobject (JNICALL_VARARGS *CallStaticObjectMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jobject (JNICALL *CallStaticObjectMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jobject (JNICALL *CallStaticObjectMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jboolean (JNICALL *CallStaticBooleanMethod)
+    jboolean (JNICALL_VARARGS *CallStaticBooleanMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jboolean (JNICALL *CallStaticBooleanMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jboolean (JNICALL *CallStaticBooleanMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jbyte (JNICALL *CallStaticByteMethod)
+    jbyte (JNICALL_VARARGS *CallStaticByteMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jbyte (JNICALL *CallStaticByteMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jbyte (JNICALL *CallStaticByteMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jchar (JNICALL *CallStaticCharMethod)
+    jchar (JNICALL_VARARGS *CallStaticCharMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jchar (JNICALL *CallStaticCharMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jchar (JNICALL *CallStaticCharMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jshort (JNICALL *CallStaticShortMethod)
+    jshort (JNICALL_VARARGS *CallStaticShortMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jshort (JNICALL *CallStaticShortMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jshort (JNICALL *CallStaticShortMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jint (JNICALL *CallStaticIntMethod)
+    jint (JNICALL_VARARGS *CallStaticIntMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jint (JNICALL *CallStaticIntMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jint (JNICALL *CallStaticIntMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jlong (JNICALL *CallStaticLongMethod)
+    jlong (JNICALL_VARARGS *CallStaticLongMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jlong (JNICALL *CallStaticLongMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jlong (JNICALL *CallStaticLongMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jfloat (JNICALL *CallStaticFloatMethod)
+    jfloat (JNICALL_VARARGS *CallStaticFloatMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jfloat (JNICALL *CallStaticFloatMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jfloat (JNICALL *CallStaticFloatMethodA)
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    jdouble (JNICALL *CallStaticDoubleMethod)
+    jdouble (JNICALL_VARARGS *CallStaticDoubleMethod)
       (JNIEnv *env, jclass clazz, jmethodID methodID, ...);
     jdouble (JNICALL *CallStaticDoubleMethodV)
       (JNIEnv *env, jclass clazz, jmethodID methodID, va_list args);
     jdouble (JNICALL *CallStaticDoubleMethodA)       
       (JNIEnv *env, jclass clazz, jmethodID methodID, jvalue *args);
 
-    void (JNICALL *CallStaticVoidMethod)
+    void (JNICALL_VARARGS *CallStaticVoidMethod)
       (JNIEnv *env, jclass cls, jmethodID methodID, ...);
     void (JNICALL *CallStaticVoidMethodV)
       (JNIEnv *env, jclass cls, jmethodID methodID, va_list args);

@@ -1,0 +1,33 @@
+#ifndef LIBBLURAY_CONFIG_H_
+#define LIBBLURAY_CONFIG_H_
+
+#cmakedefine HAVE_BDJ_J2ME 1
+#cmakedefine HAVE_DIRENT_H 1
+#cmakedefine HAVE_DLFCN_H 1
+#cmakedefine HAVE_FCNTL_H 1
+#cmakedefine HAVE_FONTCONFIG 1
+#cmakedefine HAVE_FT2 1
+#cmakedefine HAVE_GETFSSTAT 1
+#cmakedefine HAVE_GETVFSSTAT 1
+#cmakedefine HAVE_LIBXML2 1
+#cmakedefine HAVE_MNTENT_H 1
+#cmakedefine HAVE_PTHREAD_H 1
+#cmakedefine HAVE_STRINGS_H 1
+#cmakedefine HAVE_SYS_TIME_H 1
+#cmakedefine HAVE_UNISTD_H 1
+#cmakedefine HAVE_DLADDR 1
+
+#define JAVA_ARCH "@BLURAY_JAVA_ARCH@"
+#define JDK_HOME "@BLURAY_JDK_HOME@"
+#define VERSION "@PROJECT_VERSION@"
+
+#ifdef _WIN32
+#  ifndef _WIN32_WINNT
+#    define _WIN32_WINNT @BLURAY_WIN32_WINNT@
+#  endif
+#  ifndef _WIN32_IE
+#    define _WIN32_IE @BLURAY_WIN32_IE@
+#  endif
+#endif
+
+#endif /* LIBBLURAY_CONFIG_H_ */
